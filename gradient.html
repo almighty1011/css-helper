@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>渐变生成器 — CSS 工具箱</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <style>
+    /* ---- 预设色板 ---- */
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .preset-btn:hover {
+      transform: scale(1.15);
+      border-color: var(--color-primary);
+    }
+
+    /* ---- 渐变预览 ---- */
+    #gradient-preview {
+      height: 220px;
+      border-radius: var(--radius-md);
+      transition: background .1s;
+    }
+
+    /* ---- 角度可视化转盘 ---- */
+    .angle-dial-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .angle-dial {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      background: var(--color-surface-2);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .angle-dial__needle {
+      position: absolute;
+      width: 2px;
+      background: var(--color-primary);
+      height: 22px;
+      left: 50%;
+      top: 50%;
+      transform-origin: bottom center;
+      transform: translateX(-50%) translateY(-100%) rotate(0deg);
+      border-radius: 2px;
+    }
+    .angle-dial__center {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ---- 分段按钮 ---- */
+    .seg-group {
+      display: flex;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .seg-group label {
+      flex: 1;
+      display: flex;
+    }
+    .seg-group input[type="radio"] { display: none; }
+    .seg-group label span {
+      flex: 1;
+      text-align: center;
+      padding: 6px 14px;
+      font-size: .8125rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      background: var(--color-surface-2);
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .seg-group input:checked + span {
+      background: var(--color-primary);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <span class="nav__brand">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <rect x="1" y="1" width="20" height="20" rx="5" fill="url(#navGrad)" opacity=".9"/>
+      <text x="11" y="15.5" text-anchor="middle" font-size="11" fill="white" font-weight="700">CSS</text>
+      <defs><linearGradient id="navGrad" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#6c63ff"/><stop offset="1" stop-color="#f093fb"/>
+      </linearGradient></defs>
+    </svg>
+    CSS 工具箱
+  </span>
+  <ul class="nav__links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gradient.html" class="active">渐变生成器</a></li>
+    <li><a href="shadow.html">阴影生成器</a></li>
+    <li><a href="border-radius.html">圆角生成器</a></li>
+  </ul>
+</nav>
+
+<div class="tool-page">
+  <!-- 页头 -->
+  <div class="tool-page__header">
+    <h1>🎨 渐变生成器</h1>
+    <p>可视化调整颜色停止点和方向，生成 linear-gradient / radial-gradient 代码</p>
+  </div>
+
+  <!-- 左侧控制面板 -->
+  <aside class="controls-panel">
+
+    <!-- 渐变类型 -->
+    <div class="control-group">
+      <div class="section-title">渐变类型</div>
+      <div class="seg-group">
+        <label>
+          <input type="radio" name="grad-type" id="gradient-type" value="linear" checked>
+          <span>线性 Linear</span>
+        </label>
+        <label>
+          <input type="radio" name="grad-type" value="radial">
+          <span>径向 Radial</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 角度（仅 linear） -->
+    <div class="control-group" id="angle-group">
+      <div class="section-title">方向角度</div>
+      <div class="control-row">
+        <span class="control-label">角度</span>
+        <input type="range" id="angle-range" min="0" max="360" value="135" style="flex:1;">
+        <span class="control-value" id="angle-value">135°</span>
+      </div>
+      <div class="angle-dial-wrap">
+        <div class="angle-dial" id="angle-dial">
+          <div class="angle-dial__needle" id="dial-needle"></div>
+          <div class="angle-dial__center"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button class="btn btn--ghost btn--sm" onclick="setAngle(0)">↑ 0°</button>
+          <button class="btn btn--ghost btn--sm" onclick="setAngle(90)">→ 90°</button>
+          <button class="btn btn--ghost btn--sm" onclick="setAngle(180)">↓ 180°</button>
+          <button class="btn btn--ghost btn--sm" onclick="setAngle(135)">↗ 135°</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Radial 设置（仅 radial）-->
+    <div class="control-group" id="radial-group" style="display:none;">
+      <div class="section-title">径向设置</div>
+      <div class="control-row">
+        <span class="control-label">形状</span>
+        <select id="radial-shape">
+          <option value="ellipse">椭圆 ellipse</option>
+          <option value="circle">圆形 circle</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <span class="control-label">大小</span>
+        <select id="radial-size">
+          <option value="farthest-corner">farthest-corner</option>
+          <option value="closest-corner">closest-corner</option>
+          <option value="farthest-side">farthest-side</option>
+          <option value="closest-side">closest-side</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 色标 -->
+    <div class="control-group">
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        颜色停止点
+        <button class="btn btn--primary btn--sm" id="add-stop">+ 添加</button>
+      </div>
+      <div class="stop-list" id="stop-list"></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 预设 -->
+    <div class="control-group">
+      <div class="section-title">预设渐变</div>
+      <div class="preset-list" id="preset-list"></div>
+    </div>
+
+  </aside>
+
+  <!-- 右侧预览区 -->
+  <main class="preview-panel">
+
+    <!-- 预览盒子 -->
+    <div class="preview-box-wrap">
+      <div class="preview-box-wrap__title">预览效果</div>
+      <div id="gradient-preview" style="height:220px;border-radius:10px;"></div>
+    </div>
+
+    <!-- 代码输出 -->
+    <div class="code-box">
+      <div class="code-box__header">
+        <span class="code-box__lang">CSS</span>
+        <button class="btn btn--primary btn--sm" id="copy-btn">
+          📋 复制代码
+        </button>
+      </div>
+      <div class="code-box__body" id="gradient-code"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/gradient.js"></script>
+<script>
+  // 角度转盘快捷按钮
+  function setAngle(deg) {
+    document.getElementById('angle-range').value = deg;
+    document.getElementById('angle-range').dispatchEvent(new Event('input'));
+  }
+
+  // 转盘鼠标拖动
+  const dial = document.getElementById('angle-dial');
+  const needle = document.getElementById('dial-needle');
+  let dragging = false;
+
+  function updateDialVisual(deg) {
+    if (needle) needle.style.transform = `translateX(-50%) translateY(-100%) rotate(${deg}deg)`;
+  }
+
+  document.getElementById('angle-range')?.addEventListener('input', e => {
+    updateDialVisual(parseInt(e.target.value));
+  });
+
+  dial?.addEventListener('mousedown', e => { dragging = true; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = dial.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let angle = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * (180 / Math.PI);
+    if (angle < 0) angle += 360;
+    const rangeEl = document.getElementById('angle-range');
+    rangeEl.value = Math.round(angle);
+    rangeEl.dispatchEvent(new Event('input'));
+    updateDialVisual(Math.round(angle));
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+</script>
+</body>
+</html>

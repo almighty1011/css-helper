@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 生成器工具箱</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    .badge {
+      display: inline-block;
+      font-size: .7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(108,99,255,.15);
+      color: var(--color-primary);
+      border: 1px solid rgba(108,99,255,.3);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <span class="nav__brand">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <rect x="1" y="1" width="20" height="20" rx="5" fill="url(#navGrad)" opacity=".9"/>
+      <text x="11" y="15.5" text-anchor="middle" font-size="11" fill="white" font-weight="700">CSS</text>
+      <defs>
+        <linearGradient id="navGrad" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6c63ff"/>
+          <stop offset="1" stop-color="#f093fb"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    CSS 工具箱
+  </span>
+  <ul class="nav__links">
+    <li><a href="index.html" class="active">首页</a></li>
+    <li><a href="gradient.html">渐变生成器</a></li>
+    <li><a href="shadow.html">阴影生成器</a></li>
+    <li><a href="border-radius.html">圆角生成器</a></li>
+  </ul>
+</nav>
+
+<!-- 英雄区 -->
+<section class="home-hero">
+  <h1>CSS 生成器工具箱</h1>
+  <p>可视化调整参数，实时预览效果，一键复制代码<br>让前端样式调试快 10 倍</p>
+</section>
+
+<!-- 工具卡片 -->
+<div class="home-cards">
+
+  <a class="home-card" href="gradient.html">
+    <div class="home-card__icon" style="background:linear-gradient(135deg,#6c63ff,#f093fb);">🎨</div>
+    <div class="home-card__title">渐变生成器</div>
+    <div class="home-card__desc">
+      可视化调整颜色停止点、方向角度，支持线性渐变与径向渐变，多色渐变一键生成。
+    </div>
+    <div class="home-card__tags">
+      <span class="tag">linear-gradient</span>
+      <span class="tag">radial-gradient</span>
+      <span class="tag">多色停止点</span>
+    </div>
+  </a>
+
+  <a class="home-card" href="shadow.html">
+    <div class="home-card__icon" style="background:linear-gradient(135deg,#1a1a2e,#4a4a8a);">🌑</div>
+    <div class="home-card__title">阴影生成器</div>
+    <div class="home-card__desc">
+      调整 X/Y 偏移、模糊半径、扩散半径、颜色透明度，支持 inset 内阴影与多层叠加。
+    </div>
+    <div class="home-card__tags">
+      <span class="tag">box-shadow</span>
+      <span class="tag">多图层</span>
+      <span class="tag">inset</span>
+    </div>
+  </a>
+
+  <a class="home-card" href="border-radius.html">
+    <div class="home-card__icon" style="background:linear-gradient(135deg,#f7971e,#ffd200);">⬜</div>
+    <div class="home-card__title">圆角生成器</div>
+    <div class="home-card__desc">
+      分别控制四个角的圆角半径，支持椭圆轴、px/%单位，预设形状快速应用。
+    </div>
+    <div class="home-card__tags">
+      <span class="tag">border-radius</span>
+      <span class="tag">椭圆轴</span>
+      <span class="tag">四角独立</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- 特性列表 -->
+<div style="max-width:720px;margin:0 auto var(--space-xl);padding:0 var(--space-md);">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-md);">
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <span style="font-size:1.2rem;margin-top:2px;">⚡</span>
+      <div>
+        <div style="font-size:.875rem;font-weight:600;">实时预览</div>
+        <div style="font-size:.8rem;color:var(--color-text-muted);">拖动滑块立即看到效果变化</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <span style="font-size:1.2rem;margin-top:2px;">📋</span>
+      <div>
+        <div style="font-size:.875rem;font-weight:600;">一键复制</div>
+        <div style="font-size:.8rem;color:var(--color-text-muted);">生成完整可用的 CSS 代码</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <span style="font-size:1.2rem;margin-top:2px;">🎯</span>
+      <div>
+        <div style="font-size:.875rem;font-weight:600;">预设模板</div>
+        <div style="font-size:.8rem;color:var(--color-text-muted);">内置常用样式，快速开始</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

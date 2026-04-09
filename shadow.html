@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阴影生成器 — CSS 工具箱</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <style>
+    /* ---- 预览画布 ---- */
+    #shadow-preview-canvas {
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      transition: background .2s;
+    }
+
+    #shadow-preview-box {
+      width: 120px;
+      height: 80px;
+      border-radius: 10px;
+      background: #6c63ff;
+      transition: box-shadow .1s, background .2s;
+    }
+
+    /* ---- 颜色拾取行 ---- */
+    .env-colors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .env-color-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .env-color-item label {
+      font-size: .75rem;
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <span class="nav__brand">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <rect x="1" y="1" width="20" height="20" rx="5" fill="url(#navGrad)" opacity=".9"/>
+      <text x="11" y="15.5" text-anchor="middle" font-size="11" fill="white" font-weight="700">CSS</text>
+      <defs><linearGradient id="navGrad" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#6c63ff"/><stop offset="1" stop-color="#f093fb"/>
+      </linearGradient></defs>
+    </svg>
+    CSS 工具箱
+  </span>
+  <ul class="nav__links">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="gradient.html">渐变生成器</a></li>
+    <li><a href="shadow.html" class="active">阴影生成器</a></li>
+    <li><a href="border-radius.html">圆角生成器</a></li>
+  </ul>
+</nav>
+
+<div class="tool-page">
+  <!-- 页头 -->
+  <div class="tool-page__header">
+    <h1>🌑 阴影生成器</h1>
+    <p>调整偏移、模糊、扩散、颜色，支持多层叠加和 inset 内阴影</p>
+  </div>
+
+  <!-- 左侧控制面板 -->
+  <aside class="controls-panel">
+
+    <!-- 阴影图层 -->
+    <div class="control-group">
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        阴影图层
+        <button class="btn btn--primary btn--sm" id="add-layer">+ 添加图层</button>
+      </div>
+      <div class="shadow-list" id="shadow-list"></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 环境颜色 -->
+    <div class="control-group">
+      <div class="section-title">预览环境</div>
+      <div class="env-colors">
+        <div class="env-color-item">
+          <label>背景颜色</label>
+          <div class="color-input-wrap">
+            <input type="color" id="preview-bg-color" value="#ffffff">
+            <span style="font-family:var(--font-mono);font-size:.8rem;color:var(--color-text-muted);">#ffffff</span>
+          </div>
+        </div>
+        <div class="env-color-item">
+          <label>元素颜色</label>
+          <div class="color-input-wrap">
+            <input type="color" id="preview-box-color" value="#6c63ff">
+            <span style="font-family:var(--font-mono);font-size:.8rem;color:var(--color-text-muted);">#6c63ff</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 预设 -->
+    <div class="control-group">
+      <div class="section-title">预设样式</div>
+      <div class="btn-group" id="shadow-presets"></div>
+    </div>
+
+  </aside>
+
+  <!-- 右侧预览区 -->
+  <main class="preview-panel">
+
+    <!-- 预览 -->
+    <div class="preview-box-wrap">
+      <div class="preview-box-wrap__title">预览效果</div>
+      <div class="preview-canvas">
+        <div id="shadow-preview-canvas">
+          <div id="shadow-preview-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 代码输出 -->
+    <div class="code-box">
+      <div class="code-box__header">
+        <span class="code-box__lang">CSS</span>
+        <button class="btn btn--primary btn--sm" id="copy-btn">📋 复制代码</button>
+      </div>
+      <div class="code-box__body" id="shadow-code"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/shadow.js"></script>
+<script>
+  // 颜色选择器同步文本显示
+  document.getElementById('preview-bg-color')?.addEventListener('input', e => {
+    e.target.nextElementSibling.textContent = e.target.value;
+  });
+  document.getElementById('preview-box-color')?.addEventListener('input', e => {
+    e.target.nextElementSibling.textContent = e.target.value;
+  });
+</script>
+</body>
+</html>
